@@ -104,7 +104,6 @@ ifeq ($(findstring linux,$(EPICS_HOST_ARCH)),)
 else
 	find $(MYSQLCONN_DIR)/lib* \( -type f -o -type l \) -exec $(CP) {} $(TOP)/lib/$(EPICS_HOST_ARCH)/ \;
 	find $(MYSQLCONN_DIR)/lib* -name libmysqlcppconn-static.a -exec $(CP) {} $(TOP)/lib/$(EPICS_HOST_ARCH)/libmysqlcppconn.a \;
-	find $(MYSQLCONN_DIR)/lib* -name libmysqlcppconn8-static.a -exec $(CP) {} $(TOP)/lib/$(EPICS_HOST_ARCH)/libmysqlcppconn8.a \;
 	$(CP) -f $(MYSQL_INSTALL_DIR)/lib64/mysql/libmysqlclient.so  $(TOP)/lib/$(EPICS_HOST_ARCH)/
 endif
 endif
