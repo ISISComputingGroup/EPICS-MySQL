@@ -51,6 +51,11 @@ ifneq ($(findstring static,$(EPICS_HOST_ARCH)),)
 # we need to set MYSQLCLIENT_STATIC_LINKING to OFF so we link to DLL, this is because static
 # mysql client library is compiled with /MD not /MT. This means our static executable depends on libmysql.dll
 CMAKE_CONFIG_FLAGS += -DBUILD_STATIC:BOOL=ON -DSTATIC_MSVCRT:BOOL=ON -DMYSQLCLIENT_STATIC_LINKING:BOOL=OFF
+ifneq ($(findstring debug,$(EPICS_HOST_ARCH)),)
+CMAKE_CONFIG_FLAGS += -DCMAKE_MSVC_RUNTIME_LIBRARY:STRING="MultiThreadedDebug"
+else
+CMAKE_CONFIG_FLAGS += -DCMAKE_MSVC_RUNTIME_LIBRARY:STRING="MultiThreaded"
+endif
 # use zlib bundled in ibex, primarily needed for static linking as mysql bundles a zlib and we'd get a conflict
 # DLL builds work without this
 ifneq ($(findstring linux,$(EPICS_HOST_ARCH)),)
